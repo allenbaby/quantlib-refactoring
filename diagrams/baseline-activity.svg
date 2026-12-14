@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+  <rect width="1100" height="720" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#222}.title{font-size:24px;font-weight:bold}.box{fill:#dae8fc;stroke:#537aa5;stroke-width:2}.branch{fill:#f8cecc;stroke:#a94d49;stroke-width:2}.result{fill:#d5e8d4;stroke:#6c9854;stroke-width:2}.line{stroke:#333;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+  <text class="title" x="550" y="38" text-anchor="middle">Baseline UML activity: duplicated barrier scans</text>
+  <ellipse cx="550" cy="90" rx="100" ry="30" fill="#fff" stroke="#333" stroke-width="2"/><text x="550" y="97" text-anchor="middle">operator(path)</text>
+  <path d="M550 140 L630 195 L550 250 L470 195 Z" fill="#fff2cc" stroke="#a88730" stroke-width="2"/><text x="550" y="201" text-anchor="middle">barrier type?</text>
+  <rect class="box" x="80" y="315" width="360" height="125" rx="15"/><text x="260" y="344" text-anchor="middle"><tspan font-weight="bold">KnockOut loop</tspan><tspan x="260" dy="25">scan path[1..n−1]</tspan><tspan x="260" dy="23">price ≥ high or price ≤ low?</tspan><tspan x="260" dy="23">record first hit</tspan></text>
+  <rect class="branch" x="660" y="315" width="360" height="125" rx="15"/><text x="840" y="344" text-anchor="middle"><tspan font-weight="bold">KnockIn loop</tspan><tspan x="840" dy="25">scan path[1..n−1]</tspan><tspan x="840" dy="23">price ≥ high or price ≤ low?</tspan><tspan x="840" dy="23">record first hit</tspan></text>
+  <rect class="result" x="390" y="520" width="320" height="70" rx="15"/><text x="550" y="562" text-anchor="middle">Select terminal payoff or rebate</text>
+  <ellipse cx="550" cy="660" rx="105" ry="30" fill="#fff" stroke="#333" stroke-width="2"/><text x="550" y="667" text-anchor="middle">discounted result</text>
+  <path class="line" d="M550 120 V140"/><path class="line" d="M470 195 H260 V315"/><path class="line" d="M630 195 H840 V315"/><path class="line" d="M260 440 V480 H520 V520"/><path class="line" d="M840 440 V480 H580 V520"/><path class="line" d="M550 590 V630"/>
+  <text x="330" y="184">KnockOut</text><text x="750" y="184">KnockIn</text>
+</svg>
+
