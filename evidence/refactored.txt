@@ -1,0 +1,16 @@
+Refactored evidence
+===================
+Date: 2026-12-14 (America/Los_Angeles)
+Student implementation commit: 0bd8447910aab1f3107357596d98dd6b07853772
+
+Command:
+./tests/run_tests.sh
+
+Output:
+PASS: 14 DoubleBarrierPathPricer characterization checks
+
+Exit status: 0
+
+The command and characterization test source are unchanged from the baseline run.
+The suite compiles and executes the refactored production `.cpp`.
+

@@ -1,0 +1,27 @@
+Upstream comparison evidence
+============================
+Date: 2026-12-14 (America/Los_Angeles)
+Pinned upstream commit: aa7fd6312457eae9f4714031cd2a7dc7edff07e1
+
+Integrity check:
+upstream-reference/mcdoublebarrierengine.cpp
+  SHA-256 da6c0be28728b2a4089c33c94aa7e8fcdabf15660355ecedc78eb418ef9beb73
+upstream-reference/mcdoublebarrierengine.hpp
+  SHA-256 9b287a4f590d9a07f5a6d59a9e1f5b43033a056d910ce0192500503db2594f82
+
+Both hashes match the files supplied in
+asg3-dist/quantlib/upstream-after/ byte-for-byte.
+
+Command:
+./tests/run_upstream_tests.sh
+
+Output:
+PASS: 14 DoubleBarrierPathPricer characterization checks
+
+Exit status: 0
+
+The upstream test build uses the same characterization test source. A test-only
+constructor adapter discards the baseline-only process and random-generator
+arguments before invoking upstream's narrower constructor; it does not implement
+or alter pricing behavior.
+
