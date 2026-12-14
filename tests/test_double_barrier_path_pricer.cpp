@@ -2,8 +2,10 @@
 
 #include <cmath>
 #include <functional>
+#include <iomanip>
 #include <iostream>
 #include <memory>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -21,6 +23,10 @@ void checkClose(Real actual, Real expected, const std::string& name) {
         ++testsFailed;
         std::cerr << "FAIL: " << name << " expected " << expected
                   << ", got " << actual << '\n';
+    } else {
+        std::cout << "PASS: " << name
+                  << " | expected=" << std::setprecision(17) << expected
+                  << " actual=" << actual << '\n';
     }
 }
 
@@ -36,6 +42,10 @@ void checkThrows(const std::function<void()>& action,
         if (std::string(error.what()).find(expectedMessage) == std::string::npos) {
             ++testsFailed;
             std::cerr << "FAIL: " << name << " threw: " << error.what() << '\n';
+        } else {
+            std::cout << "PASS: " << name
+                      << " | expected exception containing: "
+                      << expectedMessage << '\n';
         }
     }
 }
@@ -75,6 +85,8 @@ void testKnockOutBehavior() {
                7.0 * 0.99, "upper barrier equality counts as a hit");
     checkClose(makePricer(DoubleBarrier::KnockOut)(path({100, 80, 90, 115})),
                7.0 * 0.99, "lower barrier equality counts as a hit");
+    checkClose(makePricer(DoubleBarrier::KnockOut)(path({100, 105, 110, 121})),
+               7.0 * 0.94, "knock-out crossing on last step uses last discount");
 }
 
 void testKnockInBehavior() {
@@ -85,6 +97,49 @@ void testKnockInBehavior() {
     checkClose(makePricer(DoubleBarrier::KnockIn, Option::Put, 150.0)(
                    path({100, 79, 130, 90})),
                60.0 * 0.94, "knock-in put uses terminal value after early hit");
+    checkClose(makePricer(DoubleBarrier::KnockIn, Option::Put, 150.0)(
+                   path({100, 105, 110, 79})),
+               71.0 * 0.94, "knock-in crossing on last step pays terminal put");
+}
+
+Real fixedSeedMonteCarlo(DoubleBarrier::Type barrierType,
+                         Option::Type optionType,
+                         Real strike) {
+    const Size samples = 4096;
+    std::minstd_rand generator(58203);
+    DoubleBarrierPathPricer pricer = makePricer(barrierType, optionType, strike);
+    Real sum = 0.0;
+
+    for (Size sample = 0; sample < samples; ++sample) {
+        std::vector<Real> prices{100.0};
+        for (Size step = 0; step < 3; ++step) {
+            const long centered = static_cast<long>(generator() % 5001) - 2500;
+            prices.push_back(prices.back() *
+                             (1.0 + static_cast<Real>(centered) / 10000.0));
+        }
+
+        std::vector<Time> times{0.0, 1.0, 2.0, 3.0};
+        sum += pricer(Path(times, prices));
+    }
+
+    return sum / static_cast<Real>(samples);
+}
+
+void testFixedSeedMonteCarlo() {
+    const Real knockOutCall = fixedSeedMonteCarlo(
+        DoubleBarrier::KnockOut, Option::Call, 100.0);
+    const Real knockInPut = fixedSeedMonteCarlo(
+        DoubleBarrier::KnockIn, Option::Put, 100.0);
+
+    std::cout << "FIXED_SEED_MC knock-out-call=" << std::setprecision(17)
+              << knockOutCall << '\n';
+    std::cout << "FIXED_SEED_MC knock-in-put=" << std::setprecision(17)
+              << knockInPut << '\n';
+
+    checkClose(knockOutCall, 5.5867774908204222,
+               "fixed-seed Monte Carlo knock-out call price");
+    checkClose(knockInPut, 10.277487283443939,
+               "fixed-seed Monte Carlo knock-in put price");
 }
 
 void testValidation() {
@@ -105,6 +160,8 @@ void testValidation() {
                 "high barrier", "nonpositive high barrier rejected");
     checkThrows([&] { makePricer(DoubleBarrier::KnockOut)(path({100})); },
                 "path cannot be empty", "one-node path rejected");
+    checkThrows([&] { makePricer(DoubleBarrier::KnockOut)(path({})); },
+                "path cannot be empty", "empty path rejected");
     checkThrows(
         [&] {
             makePricer(static_cast<DoubleBarrier::Type>(99))(
@@ -118,6 +175,7 @@ void testValidation() {
 int main() {
     testKnockOutBehavior();
     testKnockInBehavior();
+    testFixedSeedMonteCarlo();
     testValidation();
 
     if (testsFailed == 0) {

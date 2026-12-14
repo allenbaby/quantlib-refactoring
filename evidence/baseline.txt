@@ -1,19 +1,46 @@
 Baseline evidence
 =================
 Date: 2026-12-14 (America/Los_Angeles)
-Production state: pinned QuantLib baseline, before any production edit
+Production state: exact pinned QuantLib baseline reference
 QuantLib baseline commit: 32bb59db30e8bb402a1b5d47c453f207d826c1fb
-Local import commit: d783f52dad38ca4e4f68817b720bd22b3c10553e
+Initial pre-production-test commit: f1c04a02d041b51d8c04cd4e20fe8a28d6a55c63
+
+The initial suite and aggregate baseline result were committed before the first
+production edit. During the rubric audit, explicit last-step, empty-path, and
+fixed-seed Monte Carlo cases were added and rerun against the byte-identical
+baseline files in baseline-reference/. This section records every expected and
+actual result from that pinned baseline.
 
 Command:
-./tests/run_tests.sh
+./tests/run_baseline_tests.sh
 
-Output:
-PASS: 14 DoubleBarrierPathPricer characterization checks
-
-Exit status: 0
-
-Compiler:
+Tool:
 Apple clang version 21.0.0 (clang-2100.1.1.101)
 Target: arm64-apple-darwin25.6.0
+
+Output:
+PASS: knock-out call pays terminal payoff without hit | expected=14.1 actual=14.1
+PASS: knock-out put pays terminal payoff without hit | expected=18.799999999999997 actual=18.799999999999997
+PASS: knock-out high hit pays rebate at first hit | expected=6.9299999999999997 actual=6.9299999999999997
+PASS: knock-out low hit pays rebate at first hit | expected=6.79 actual=6.79
+PASS: upper barrier equality counts as a hit | expected=6.9299999999999997 actual=6.9299999999999997
+PASS: lower barrier equality counts as a hit | expected=6.9299999999999997 actual=6.9299999999999997
+PASS: knock-out crossing on last step uses last discount | expected=6.5800000000000001 actual=6.5800000000000001
+PASS: knock-in without hit pays terminal rebate | expected=6.5800000000000001 actual=6.5800000000000001
+PASS: knock-in hit pays terminal call payoff | expected=37.599999999999994 actual=37.599999999999994
+PASS: knock-in put uses terminal value after early hit | expected=56.399999999999999 actual=56.399999999999999
+PASS: knock-in crossing on last step pays terminal put | expected=66.739999999999995 actual=66.739999999999995
+FIXED_SEED_MC knock-out-call=5.5867774908204222
+FIXED_SEED_MC knock-in-put=10.277487283443939
+PASS: fixed-seed Monte Carlo knock-out call price | expected=5.5867774908204222 actual=5.5867774908204222
+PASS: fixed-seed Monte Carlo knock-in put price | expected=10.277487283443939 actual=10.277487283443939
+PASS: negative strike rejected | expected exception containing: strike less than zero
+PASS: nonpositive low barrier rejected | expected exception containing: low barrier
+PASS: nonpositive high barrier rejected | expected exception containing: high barrier
+PASS: one-node path rejected | expected exception containing: path cannot be empty
+PASS: empty path rejected | expected exception containing: path cannot be empty
+PASS: unknown barrier type rejected | expected exception containing: unknown barrier type
+PASS: 19 DoubleBarrierPathPricer characterization checks
+
+Exit status: 0
 

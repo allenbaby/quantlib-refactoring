@@ -1,0 +1,39 @@
+{
+  "track": "quantlib",
+  "upstream_repository": "https://github.com/lballabio/QuantLib",
+  "baseline_commit": "32bb59db30e8bb402a1b5d47c453f207d826c1fb",
+  "selected_sources": [
+    {
+      "repository_path": "ql/experimental/barrieroption/mcdoublebarrierengine.cpp",
+      "baseline_reference": "baseline-reference/mcdoublebarrierengine.cpp",
+      "baseline_sha256": "7480865739381d119af2e3b87be838c36d5e838666995ab5ecd97628d660f199",
+      "compiled_by": "tests/run_baseline_tests.sh"
+    },
+    {
+      "repository_path": "ql/experimental/barrieroption/mcdoublebarrierengine.hpp",
+      "baseline_reference": "baseline-reference/mcdoublebarrierengine.hpp",
+      "baseline_sha256": "b6a3b420614f442172042a990638d646d945fa6b358c1640a277330d7d556ab2",
+      "compiled_by": "not directly; the test-only header below supplies the selected symbol's dependencies"
+    }
+  ],
+  "test_dependency_stub": {
+    "path": "tests/stubs/ql/experimental/barrieroption/mcdoublebarrierengine.hpp",
+    "sha256": "8fc1480a373474bc14774f5d5926f261d3f276c79261c0ab5794de08358da9cd",
+    "mapped_types": {
+      "Real, DiscountFactor, Time, Size": "primitive QuantLib numeric aliases used by the selected algorithm",
+      "Path": "ordered time/value storage with length, indexing, front, back, and timeGrid queries",
+      "PlainVanillaPayoff": "standard max(S-K,0) call and max(K-S,0) put payoff",
+      "DoubleBarrier::Type": "KnockIn/KnockOut dispatch values",
+      "PseudoRandom::ursg_type": "baseline-only sequence dependency whose returned values are intentionally never consumed",
+      "QL_REQUIRE and QL_FAIL": "runtime-error equivalents preserving selected validation control flow"
+    },
+    "semantic_boundary": "The stub supplies dependencies only. The constructor and operator under test are compiled from the exact selected production .cpp, so pricing logic is not copied into the harness."
+  },
+  "fixed_seed_monte_carlo": {
+    "path_generation": "tests/test_double_barrier_path_pricer.cpp::fixedSeedMonteCarlo",
+    "pricing": "QuantLib::DoubleBarrierPathPricer::operator() from each compiled production variant",
+    "seed": 58203,
+    "samples": 4096,
+    "steps_per_path": 3
+  }
+}

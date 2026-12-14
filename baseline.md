@@ -34,7 +34,28 @@ production `.cpp` with a test-only compatibility header that supplies the exact
 types used by `DoubleBarrierPathPricer`. Tests execute the production constructor
 and call operator; they do not duplicate the pricing algorithm.
 
-The 14 checks cover knock-in and knock-out paths, calls and puts, upper and lower
-hits, boundary equality, first-hit discounting, use of the terminal value after
-an early hit, and all validation branches visible in the selected implementation.
+The 19 named checks cover knock-in and knock-out paths, calls and puts, upper and
+lower hits, boundary equality, first-step and last-step crossings, first-hit
+discounting, use of the terminal value after an early hit, empty/error cases,
+dispatch failure, and fixed-seed Monte Carlo prices.
+
+## One-command reproduction and rollback
+
+Run every baseline, student, upstream, and packaging check with:
+
+```sh
+./tests/run_all.sh
+```
+
+To restore the selected production files to the exact imported baseline in a
+working tree, use:
+
+```sh
+git restore --source=d783f52dad38ca4e4f68817b720bd22b3c10553e -- \
+  ql/experimental/barrieroption/mcdoublebarrierengine.cpp \
+  ql/experimental/barrieroption/mcdoublebarrierengine.hpp
+```
+
+This rollback command intentionally changes only the two selected production
+files; tests, evidence, and provenance remain available.
 
