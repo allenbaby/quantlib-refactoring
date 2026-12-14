@@ -1,0 +1,16 @@
+{
+  "track": "quantlib",
+  "baseline_commit": "32bb59db30e8bb402a1b5d47c453f207d826c1fb",
+  "upstream_commit": "aa7fd6312457eae9f4714031cd2a7dc7edff07e1",
+  "student_commit": "0000000000000000000000000000000000000000",
+  "selected_symbols": [
+    "QuantLib::DoubleBarrierPathPricer::operator()"
+  ],
+  "tool_versions": {
+    "c++": "Apple clang 21.0.0",
+    "python": "pending"
+  },
+  "reproduce_command": "./tests/run_tests.sh",
+  "contract": "For valid paths, barrier types, discounts, and payoffs, preserve the original discounted payoff or rebate and the first-hit discount time; preserve validation failures.",
+  "license": "QuantLib modified BSD license (LICENSE.TXT)"
+}
