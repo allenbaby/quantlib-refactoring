@@ -1,16 +1,36 @@
-Refactored evidence
-===================
+Student refactoring evidence
+============================
 Date: 2026-12-14 (America/Los_Angeles)
-Student implementation commit: 0bd8447910aab1f3107357596d98dd6b07853772
+Final student implementation commit: 9f096f7b8205875822e8de55bbb4604847a3cb0a
+Command: ./tests/run_tests.sh
+Compiler: Apple clang 21.0.0 (clang-2100.1.1.101), arm64-apple-darwin25.6.0
 
-Command:
-./tests/run_tests.sh
+Named results (expected == actual):
+PASS  knock-out call, neither barrier                         14.1
+PASS  knock-out put, neither barrier                          18.799999999999997
+PASS  knock-out high hit on first step                        6.9299999999999997
+PASS  knock-out low hit; first-hit discount                   6.79
+PASS  upper barrier equality                                  6.9299999999999997
+PASS  lower barrier equality                                  6.9299999999999997
+PASS  knock-out crossing on last step                         6.5800000000000001
+PASS  knock-in no hit; rebate discounted from expiry          6.5800000000000001
+PASS  knock-in high hit; terminal call payoff                 37.599999999999994
+PASS  knock-in low hit; terminal put after early hit          56.399999999999999
+PASS  knock-in crossing on last step                          66.739999999999995
+PASS  fixed-seed Monte Carlo knock-out call                   5.5867774908204222
+PASS  fixed-seed Monte Carlo knock-in put                     10.277487283443939
+PASS  negative strike rejected                                expected exception
+PASS  nonpositive low barrier rejected                        expected exception
+PASS  nonpositive high barrier rejected                       expected exception
+PASS  one-node path rejected                                  expected exception
+PASS  empty path rejected                                     expected exception
+PASS  unknown barrier dispatch rejected                       expected exception
 
-Output:
-PASS: 14 DoubleBarrierPathPricer characterization checks
-
+Summary:
+PASS: 19 DoubleBarrierPathPricer characterization checks
 Exit status: 0
 
-The command and characterization test source are unchanged from the baseline run.
-The suite compiles and executes the refactored production `.cpp`.
+The source and random generator were removed from the path pricer. The fixed-seed
+prices exactly match the pinned baseline values, demonstrating that the discarded
+random sequence never affected pricing.
 

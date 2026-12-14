@@ -29,6 +29,30 @@
     },
     "semantic_boundary": "The stub supplies dependencies only. The constructor and operator under test are compiled from the exact selected production .cpp, so pricing logic is not copied into the harness."
   },
+  "student_sources": [
+    {
+      "path": "ql/experimental/barrieroption/mcdoublebarrierengine.cpp",
+      "sha256": "2b5cdb360c6ad5ce5838a3786c306da0552b1121a1c4941961425f2da5d73d10"
+    },
+    {
+      "path": "ql/experimental/barrieroption/mcdoublebarrierengine.hpp",
+      "sha256": "097c21642f09d9dcc0062c820e10ed905e58d98598c66139131d7f097eda66cd"
+    },
+    {
+      "path": "tests/stubs-refactored/ql/experimental/barrieroption/mcdoublebarrierengine.hpp",
+      "sha256": "d171b006b0e3544a9fbda3b843cda0ee0862d4a2200428718e9c88852d5c5a1c"
+    }
+  ],
+  "upstream_sources": [
+    {
+      "path": "upstream-reference/mcdoublebarrierengine.cpp",
+      "sha256": "da6c0be28728b2a4089c33c94aa7e8fcdabf15660355ecedc78eb418ef9beb73"
+    },
+    {
+      "path": "upstream-reference/mcdoublebarrierengine.hpp",
+      "sha256": "9b287a4f590d9a07f5a6d59a9e1f5b43033a056d910ce0192500503db2594f82"
+    }
+  ],
   "fixed_seed_monte_carlo": {
     "path_generation": "tests/test_double_barrier_path_pricer.cpp::fixedSeedMonteCarlo",
     "pricing": "QuantLib::DoubleBarrierPathPricer::operator() from each compiled production variant",

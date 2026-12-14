@@ -2,8 +2,10 @@
   "track": "quantlib",
   "baseline_commit": "32bb59db30e8bb402a1b5d47c453f207d826c1fb",
   "upstream_commit": "aa7fd6312457eae9f4714031cd2a7dc7edff07e1",
-  "student_commit": "0bd8447910aab1f3107357596d98dd6b07853772",
+  "student_commit": "9f096f7b8205875822e8de55bbb4604847a3cb0a",
   "selected_symbols": [
+    "QuantLib::MCDoubleBarrierEngine::pathPricer()",
+    "QuantLib::DoubleBarrierPathPricer::DoubleBarrierPathPricer",
     "QuantLib::DoubleBarrierPathPricer::operator()",
     "QuantLib::firstBarrierHit (file-local helper)"
   ],
@@ -12,7 +14,7 @@
     "python": "3.15.3",
     "git": "2.56.1"
   },
-  "reproduce_command": "./tests/run_tests.sh",
-  "contract": "For valid paths, barrier types, discounts, and payoffs, preserve the original discounted payoff or rebate and the first-hit discount time; preserve validation failures.",
+  "reproduce_command": "./tests/run_all.sh",
+  "contract": "Preserve call/put knock-in and knock-out prices, inclusive low/high barrier hits, first-hit knock-out rebate discounting, expiry knock-in rebate discounting, fixed-seed Monte Carlo prices, and existing validation failures while removing pricing-dead dependencies.",
   "license": "QuantLib modified BSD license (LICENSE.TXT)"
 }

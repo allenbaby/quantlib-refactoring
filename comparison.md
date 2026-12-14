@@ -1,66 +1,91 @@
 # Comparison with the historical upstream change
 
-## Summary
+## Result
 
-Both implementations preserve the characterized path-pricing results, but they
-target different maintainability problems. The student implementation removes
-the duplicated barrier scan while preserving the public constructor. Historical
-upstream removes unused dependencies and temporary values while retaining the two
-similar scan branches.
+Baseline, student, and pinned upstream implementations pass the same 19 named
+checks. Their two 4,096-path fixed-seed Monte Carlo prices are bit-for-bit equal:
 
-The same 14-check suite passes against the baseline, student refactoring, and
-pinned upstream implementation.
+```text
+knock-out call = 5.5867774908204222
+knock-in put   = 10.277487283443939
+```
 
-## Side-by-side comparison
+Both refactorings remove dead dependencies and use the terminal path query. The
+student implementation additionally extracts the duplicated barrier scan that
+upstream left in place.
 
-| Concern | Student implementation | Historical upstream |
-|---|---|---|
-| Barrier scan | One file-local `firstBarrierHit` helper | Separate KnockOut and KnockIn loops remain |
-| Boundary rule | Written once | Still written twice |
-| First-hit index | Returned directly by the helper | Assigned within each branch |
-| Terminal price | Uses `path.back()` directly | Stores `path.back()` in `terminal_price` |
-| Stochastic process dependency | Retained for constructor compatibility | Removed from constructor and object state |
-| Random sequence dependency | Retained, including its baseline advancement | Removed from construction, state, and execution |
-| Engine call site | Unchanged | Stops creating/passing the unused generator and process |
-| Header/API impact | None | Constructor signature and private layout change |
-| Primary benefit | One authoritative barrier-observation rule | Less coupling, state, and unnecessary work |
+## Concrete comparison 1: constructor and owned state
 
-## Common behavior
+In baseline `DoubleBarrierPathPricer::DoubleBarrierPathPricer`, hunk around the
+constructor parameters, both `diffProcess` and `sequenceGen` are accepted and
+copied to `diffProcess_` and `sequenceGen_`. Baseline never queries the process,
+and `operator()` discards `sequenceGen_.nextSequence().value` in local `u`.
 
-Both versions preserve inclusive low/high barrier comparisons, start observation
-at the second path node, select the first hit for a knock-out rebate, use the
-terminal path value for active option payoff, discount knock-in no-hit rebates at
-maturity, and retain the original validation messages.
+Both the student and upstream hunks remove those parameters and fields. Both
+also update `MCDoubleBarrierEngine::pathPricer()` so it no longer creates a
+separately seeded generator or passes `process_`.
 
-Both also remove the baseline's incremental `asset_price` bookkeeping. At
-baseline, that variable always becomes `path.back()` before an active payoff is
-calculated, so direct terminal access is equivalent.
+Effect: coupling and ownership improve. The path pricer owns only settlement
+inputs it uses; process and path-generation responsibilities stay in the engine.
+The constructor/API becomes narrower, and the sole in-repository caller changes
+atomically.
 
-## Design tradeoffs
+## Concrete comparison 2: terminal-price bookkeeping
 
-The student version is safer for source compatibility: existing code can still
-construct `DoubleBarrierPathPricer` with the original process and sequence
-arguments. Its cost is that those objects remain coupled to the pricer and the
-unused sequence is still advanced on each call. Keeping that advancement also
-minimizes non-result state changes relative to baseline, although the generated
-values never affect pricing.
+Baseline `DoubleBarrierPathPricer::operator()` initializes `asset_price`, updates
+it for every path node, and assigns `path.back()` after a hit. Its value at every
+active return is therefore the terminal path value.
 
-Upstream's narrower constructor better reflects the actual needs of the class.
-It reduces memory, construction work, and misleading dependencies, but changes
-the direct constructor API and leaves duplicated financial boundary logic.
+Upstream replaces the temporary with `terminal_price = path.back()`. The student
+implementation queries `path.back()` directly in the payoff expression.
 
-## Preferred follow-up
+Effect: both remove misleading mutable state and improve cohesion. Upstream's
+name can aid debugging; the direct student query makes the invariant explicit
+with one less local. Both return identical prices.
 
-A follow-up production change could combine both strengths: first migrate call
-sites to upstream's dependency-free constructor, then retain the student's
-single-scan helper. Those should be separate commits because constructor/API
-cleanup and algorithm-structure cleanup have different review and compatibility
-risks.
+## Concrete comparison 3: duplicated barrier scan
 
-## Evidence
+Upstream retains two loops in `DoubleBarrierPathPricer::operator()`, each testing
+`new_asset_price >= barrierHigh_ || new_asset_price <= barrierLow_` and recording
+`knockNode`.
 
-- `evidence/baseline.txt`: 14 checks pass on the pinned baseline.
-- `evidence/refactored.txt`: the same 14 checks pass on the student commit.
-- `evidence/upstream.txt`: the same 14 checks pass on the pinned upstream files.
-- `upstream-reference/upstream-change.patch`: exact supplied historical diff.
+The student hunk adds file-local `firstBarrierHit(const Path&, Real, Real)` and
+calls it once. The `activeOnHit == barrierWasHit` expression then captures the
+four-row knock-in/knock-out state table documented in `design.md`.
+
+Effect: cohesion improves because one helper owns barrier observation and the
+operator owns settlement. The inclusive financial boundary rule has one source,
+so knock-in and knock-out cannot drift. The helper is file-local, avoiding a new
+public API or ownership relationship.
+
+## Why random-generator removal cannot alter a price
+
+The baseline call to `nextSequence()` has no data-flow path to the return value:
+its vector is assigned to `u`, and `u` is never read. The privately stored
+generator cannot be observed by a caller. All price inputs come from `path`,
+barrier/payoff fields, and `discounts_`. Removing the generator changes only
+dead work, not the sampled paths supplied by the Monte Carlo model. The explicit
+fixed-seed equivalence check confirms the static argument dynamically.
+
+## AI assistance and upstream-code disclosure
+
+OpenAI Codex assisted with repository setup, test-harness construction, test and
+documentation drafting, UML source generation, C++ edits, and verification. The
+student must review the repository and be able to explain every symbol and test
+before the defense.
+
+The supplied upstream patch and `upstream-after` files were inspected and are
+preserved under `upstream-reference/` for comparison and executable evidence.
+The dependency-removal portion intentionally reaches the same design as
+upstream because that is part of the assigned QuantLib boundary. The student
+implementation's `firstBarrierHit` extraction and active-state formulation are
+not present in upstream. No upstream file was substituted wholesale for either
+selected production file.
+
+## Evidence paths
+
+- `evidence/baseline.txt`: exact pinned baseline, 19 checks.
+- `evidence/refactored.txt`: student implementation, same 19 checks.
+- `evidence/upstream.txt`: pinned upstream result, same 19 checks.
+- `upstream-reference/upstream-change.patch`: exact historical diff.
 

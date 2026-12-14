@@ -1,27 +1,43 @@
-Upstream comparison evidence
-============================
+Pinned upstream evidence
+========================
 Date: 2026-12-14 (America/Los_Angeles)
 Pinned upstream commit: aa7fd6312457eae9f4714031cd2a7dc7edff07e1
+Command: ./tests/run_upstream_tests.sh
+Compiler: Apple clang 21.0.0 (clang-2100.1.1.101), arm64-apple-darwin25.6.0
 
-Integrity check:
+Integrity:
 upstream-reference/mcdoublebarrierengine.cpp
   SHA-256 da6c0be28728b2a4089c33c94aa7e8fcdabf15660355ecedc78eb418ef9beb73
 upstream-reference/mcdoublebarrierengine.hpp
   SHA-256 9b287a4f590d9a07f5a6d59a9e1f5b43033a056d910ce0192500503db2594f82
+These match the supplied asg3-dist/quantlib/upstream-after files byte-for-byte.
 
-Both hashes match the files supplied in
-asg3-dist/quantlib/upstream-after/ byte-for-byte.
+Named results (expected == actual):
+PASS  knock-out call, neither barrier                         14.1
+PASS  knock-out put, neither barrier                          18.799999999999997
+PASS  knock-out high hit on first step                        6.9299999999999997
+PASS  knock-out low hit; first-hit discount                   6.79
+PASS  upper barrier equality                                  6.9299999999999997
+PASS  lower barrier equality                                  6.9299999999999997
+PASS  knock-out crossing on last step                         6.5800000000000001
+PASS  knock-in no hit; rebate discounted from expiry          6.5800000000000001
+PASS  knock-in high hit; terminal call payoff                 37.599999999999994
+PASS  knock-in low hit; terminal put after early hit          56.399999999999999
+PASS  knock-in crossing on last step                          66.739999999999995
+PASS  fixed-seed Monte Carlo knock-out call                   5.5867774908204222
+PASS  fixed-seed Monte Carlo knock-in put                     10.277487283443939
+PASS  negative strike rejected                                expected exception
+PASS  nonpositive low barrier rejected                        expected exception
+PASS  nonpositive high barrier rejected                       expected exception
+PASS  one-node path rejected                                  expected exception
+PASS  empty path rejected                                     expected exception
+PASS  unknown barrier dispatch rejected                       expected exception
 
-Command:
-./tests/run_upstream_tests.sh
-
-Output:
-PASS: 14 DoubleBarrierPathPricer characterization checks
-
+Summary:
+PASS: 19 DoubleBarrierPathPricer characterization checks
 Exit status: 0
 
-The upstream test build uses the same characterization test source. A test-only
-constructor adapter discards the baseline-only process and random-generator
-arguments before invoking upstream's narrower constructor; it does not implement
-or alter pricing behavior.
+The upstream test build uses the same test source. A test-only constructor adapter
+discards the baseline-only process and generator arguments before invoking the
+upstream constructor; it contains no pricing behavior.
 

@@ -12,6 +12,9 @@ This is stronger than reimplementing the algorithm in a test, but it does not
 verify integration with QuantLib's complete headers, build system, binary ABI, or
 Monte Carlo engine factory.
 
+`extraction-source-map.json` records the exact selected-source checksums, every
+stubbed dependency and its semantic role, and the fixed-seed harness boundary.
+
 ## Tested behavior
 
 The suite tests 14 deterministic cases covering:
@@ -23,17 +26,43 @@ The suite tests 14 deterministic cases covering:
 - terminal payoff after an early hit; and
 - constructor, path-length, and unknown-type validation.
 
-It does not exhaustively test floating-point special values, malformed discount
-vectors, very large paths, performance, thread behavior, stochastic path
-generation, or end-to-end option valuation.
+The fixed-seed harness generates 4,096 three-step paths and prices the full set
+with the actual selected `DoubleBarrierPathPricer::operator()`. It demonstrates
+identical aggregate prices before and after refactoring, but it is not the full
+QuantLib `MCDoubleBarrierEngine` integrated with QuantLib's stochastic process.
+
+The suite does not exhaustively test floating-point special values, malformed
+discount vectors, very large paths, performance, thread behavior, or the full
+QuantLib build/ABI.
 
 ## Scope
 
-Only the two pinned QuantLib files and the selected path-pricer behavior are in
-scope. The student refactoring intentionally retains the unused process and
-random-sequence constructor dependencies to avoid an API change. Their removal is
-an independently useful change demonstrated by the upstream comparison.
+Only the two pinned QuantLib files and selected path-pricer behavior are in
+scope. The refactoring removes the unused process and random-generator
+dependencies, changes the selected constructor and its sole in-repository call
+site, directly queries the terminal price, and extracts the shared scan.
 
 The test-only compatibility and upstream-adapter headers are not proposed
 QuantLib production code.
+
+`astyle` is not installed in the execution environment. The two production
+files retain QuantLib's existing four-space layout and were checked for trailing
+whitespace with `git diff --check`; no bulk reformat was mixed into the change.
+
+## Reproduce and roll back
+
+Run all baseline, student, upstream, Monte Carlo equivalence, packaging, and
+provenance checks with:
+
+```sh
+./tests/run_all.sh
+```
+
+Restore only the selected production files to their imported baseline with:
+
+```sh
+git restore --source=d783f52dad38ca4e4f68817b720bd22b3c10553e -- \
+  ql/experimental/barrieroption/mcdoublebarrierengine.cpp \
+  ql/experimental/barrieroption/mcdoublebarrierengine.hpp
+```
 
