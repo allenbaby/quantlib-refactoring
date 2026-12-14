@@ -43,13 +43,9 @@ namespace QuantLib {
         Real rebate,
         Option::Type type,
         Real strike,
-        const std::vector<DiscountFactor>& discounts,
-        const ext::shared_ptr<StochasticProcess1D>& diffProcess,
-        const PseudoRandom::ursg_type& sequenceGen)
+        const std::vector<DiscountFactor>& discounts)
         : barrierType_(barrierType), barrierLow_(barrierLow), barrierHigh_(barrierHigh),
-          rebate_(rebate), diffProcess_(diffProcess),
-          sequenceGen_(sequenceGen), payoff_(type, strike),
-          discounts_(discounts) {
+          rebate_(rebate), payoff_(type, strike), discounts_(discounts) {
         QL_REQUIRE(strike>=0.0,
                    "strike less than zero not allowed");
         QL_REQUIRE(barrierLow>0.0,
@@ -62,9 +58,6 @@ namespace QuantLib {
         static Size null = Null<Size>();
         Size n = path.length();
         QL_REQUIRE(n>1, "the path cannot be empty");
-
-        TimeGrid timeGrid = path.timeGrid();
-        std::vector<Real> u = sequenceGen_.nextSequence().value;
 
         bool activeOnHit;
         switch (barrierType_) {
