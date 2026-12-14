@@ -1,0 +1,20 @@
+Repository history captured before the final packaging commit
+Command: git log --reverse --format='%H | %aI | %s' --stat
+
+d783f52dad38ca4e4f68817b720bd22b3c10553e | 2026-12-14T15:23:31-08:00 | chore: import pinned QuantLib baseline
+  Baseline source, license, provenance, tools, sources, README, and manifest imported.
+
+f1c04a02d041b51d8c04cd4e20fe8a28d6a55c63 | 2026-12-14T15:25:06-08:00 | test: characterize baseline path-pricer behavior
+  Tests and baseline evidence committed before production changes.
+
+84d7b6583fb42974f2a7ad9698bf73d81de61933 | 2026-12-14T15:26:45-08:00 | design: specify single-scan barrier refactoring
+  Design narrative and editable/rendered UML committed before implementation.
+
+0bd8447910aab1f3107357596d98dd6b07853772 | 2026-12-14T15:27:23-08:00 | refactor: share double-barrier hit detection
+  Student production implementation: 23 insertions, 34 deletions.
+
+9392914eb048a3d59f50e5809691796e29693ae9 | 2026-12-14T15:28:42-08:00 | docs: compare student and upstream refactorings
+  Refactored/upstream evidence, comparison, limitations, and pinned upstream reference.
+
+The ordering demonstrates tests first, then UML/design, then implementation.
+

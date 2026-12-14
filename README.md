@@ -17,6 +17,7 @@ original license and source headers.
 
 ```sh
 ./tests/run_tests.sh
+./tests/run_upstream_tests.sh
 python3 tools/validate_bundle.py .
 ```
 

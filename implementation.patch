@@ -1,0 +1,89 @@
+diff --git a/ql/experimental/barrieroption/mcdoublebarrierengine.cpp b/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
+index 72d7117..61f78f8 100644
+--- a/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
++++ b/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
+@@ -21,6 +21,21 @@
+ 
+ namespace QuantLib {
+ 
++    namespace {
++
++        Size firstBarrierHit(const Path& path,
++                             Real barrierLow,
++                             Real barrierHigh) {
++            for (Size i = 1; i < path.length(); ++i) {
++                const Real price = path[i];
++                if (price >= barrierHigh || price <= barrierLow)
++                    return i;
++            }
++            return Null<Size>();
++        }
++
++    }
++
+     DoubleBarrierPathPricer::DoubleBarrierPathPricer(
+         DoubleBarrier::Type barrierType,
+         Real barrierLow,
+@@ -48,53 +63,27 @@ namespace QuantLib {
+         Size n = path.length();
+         QL_REQUIRE(n>1, "the path cannot be empty");
+ 
+-        bool isOptionActive = false;
+-        Size knockNode = null;
+-        Real asset_price = path.front();
+-        Real new_asset_price;
+         TimeGrid timeGrid = path.timeGrid();
+         std::vector<Real> u = sequenceGen_.nextSequence().value;
+-        Size i;
+ 
++        bool activeOnHit;
+         switch (barrierType_) {
+             case DoubleBarrier::KnockOut:
+-                isOptionActive = true;
+-                for (i = 0; i < n-1; i++) {
+-                    new_asset_price = path[i + 1];
+-
+-                    if (new_asset_price >= barrierHigh_ || new_asset_price <= barrierLow_){
+-                        isOptionActive = false;
+-                        if (knockNode == null)
+-                            knockNode = i+1;
+-                        asset_price = path.back();
+-                        break;
+-                    }
+-
+-                    asset_price = new_asset_price;
+-                }
++                activeOnHit = false;
+                 break;
+             case DoubleBarrier::KnockIn:
+-                isOptionActive = false;
+-                for (i = 0; i < n-1; i++) {
+-                    new_asset_price = path[i + 1];
+-
+-                    if (new_asset_price >= barrierHigh_ || new_asset_price <= barrierLow_){
+-                        isOptionActive = true;
+-                        if (knockNode == null)
+-                            knockNode = i+1;
+-                        asset_price = path.back();
+-                        break;
+-                    }
+-
+-                    asset_price = new_asset_price;
+-                }
++                activeOnHit = true;
+                 break;
+             default:
+                 QL_FAIL("unknown barrier type");
+         }
+ 
++        const Size knockNode = firstBarrierHit(path, barrierLow_, barrierHigh_);
++        const bool barrierWasHit = knockNode != null;
++        const bool isOptionActive = activeOnHit == barrierWasHit;
++
+         if (isOptionActive) {
+-            return payoff_(asset_price) * discounts_.back();
++            return payoff_(path.back()) * discounts_.back();
+         } else {
+             switch (barrierType_) {
+                 case DoubleBarrier::KnockOut:
+
