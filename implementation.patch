@@ -1,5 +1,5 @@
 diff --git a/ql/experimental/barrieroption/mcdoublebarrierengine.cpp b/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
-index 72d7117..61f78f8 100644
+index 72d7117..6c8b8c5 100644
 --- a/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
 +++ b/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
 @@ -21,6 +21,21 @@
@@ -24,7 +24,23 @@ index 72d7117..61f78f8 100644
      DoubleBarrierPathPricer::DoubleBarrierPathPricer(
          DoubleBarrier::Type barrierType,
          Real barrierLow,
-@@ -48,53 +63,27 @@ namespace QuantLib {
+@@ -28,13 +43,9 @@ namespace QuantLib {
+         Real rebate,
+         Option::Type type,
+         Real strike,
+-        const std::vector<DiscountFactor>& discounts,
+-        const ext::shared_ptr<StochasticProcess1D>& diffProcess,
+-        const PseudoRandom::ursg_type& sequenceGen)
++        const std::vector<DiscountFactor>& discounts)
+         : barrierType_(barrierType), barrierLow_(barrierLow), barrierHigh_(barrierHigh),
+-          rebate_(rebate), diffProcess_(diffProcess),
+-          sequenceGen_(sequenceGen), payoff_(type, strike),
+-          discounts_(discounts) {
++          rebate_(rebate), payoff_(type, strike), discounts_(discounts) {
+         QL_REQUIRE(strike>=0.0,
+                    "strike less than zero not allowed");
+         QL_REQUIRE(barrierLow>0.0,
+@@ -48,53 +59,24 @@ namespace QuantLib {
          Size n = path.length();
          QL_REQUIRE(n>1, "the path cannot be empty");
  
@@ -32,10 +48,10 @@ index 72d7117..61f78f8 100644
 -        Size knockNode = null;
 -        Real asset_price = path.front();
 -        Real new_asset_price;
-         TimeGrid timeGrid = path.timeGrid();
-         std::vector<Real> u = sequenceGen_.nextSequence().value;
+-        TimeGrid timeGrid = path.timeGrid();
+-        std::vector<Real> u = sequenceGen_.nextSequence().value;
 -        Size i;
- 
+-
 +        bool activeOnHit;
          switch (barrierType_) {
              case DoubleBarrier::KnockOut:
@@ -86,4 +102,48 @@ index 72d7117..61f78f8 100644
          } else {
              switch (barrierType_) {
                  case DoubleBarrier::KnockOut:
+diff --git a/ql/experimental/barrieroption/mcdoublebarrierengine.hpp b/ql/experimental/barrieroption/mcdoublebarrierengine.hpp
+index ce43d2e..36d189f 100644
+--- a/ql/experimental/barrieroption/mcdoublebarrierengine.hpp
++++ b/ql/experimental/barrieroption/mcdoublebarrierengine.hpp
+@@ -121,17 +121,13 @@ namespace QuantLib {
+                     Real rebate,
+                     Option::Type type,
+                     Real strike,
+-                    const std::vector<DiscountFactor>& discounts,
+-                    const ext::shared_ptr<StochasticProcess1D>& diffProcess,
+-                    const PseudoRandom::ursg_type& sequenceGen);
++                    const std::vector<DiscountFactor>& discounts);
+         Real operator()(const Path& path) const;
+       private:
+         DoubleBarrier::Type barrierType_;
+         Real barrierLow_;
+         Real barrierHigh_;
+         Real rebate_;
+-        ext::shared_ptr<StochasticProcess1D> diffProcess_;
+-        PseudoRandom::ursg_type sequenceGen_;
+         PlainVanillaPayoff payoff_;
+         std::vector<DiscountFactor> discounts_;
+     };
+@@ -197,9 +193,6 @@ namespace QuantLib {
+         for (Size i=0; i<grid.size(); i++)
+             discounts[i] = process_->riskFreeRate()->discount(grid[i]);
+ 
+-        // do this with template parameters?
+-        PseudoRandom::ursg_type sequenceGen(grid.size()-1,
+-                                            PseudoRandom::urng_type(5));
+         return ext::shared_ptr<
+                     typename MCDoubleBarrierEngine<RNG,S>::path_pricer_type>(
+             new DoubleBarrierPathPricer(
+@@ -209,9 +202,7 @@ namespace QuantLib {
+                 arguments_.rebate,
+                 payoff->optionType(),
+                 payoff->strike(),
+-                discounts,
+-                process_,
+-                sequenceGen));
++                discounts));
+         }
+ 
+     template <class RNG, class S>
 
