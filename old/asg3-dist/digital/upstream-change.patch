@@ -1,0 +1,57 @@
+--- a/src/main/java/de/neemann/digital/core/arithmetic/Add.java
++++ b/src/main/java/de/neemann/digital/core/arithmetic/Add.java
+@@ -29,10 +29,10 @@
+     private final ObservableValue sum;
+     private final ObservableValue cOut;
+     private final long mask;
+-    protected ObservableValue a;
+-    protected ObservableValue b;
+-    protected ObservableValue cIn;
+-    protected long value;
++    private ObservableValue a;
++    private ObservableValue b;
++    private ObservableValue cIn;
++    private long value;
+ 
+     /**
+      * Create a new instance
+@@ -49,7 +49,19 @@
+ 
+     @Override
+     public void readInputs() throws NodeException {
+-        value = a.getValue() + b.getValue() + cIn.getValue();
++        value = calc(a.getValue(), b.getValue(), cIn.getValue());
++    }
++
++    /**
++     * Performs the add operation
++     *
++     * @param a a
++     * @param b b
++     * @param c carry
++     * @return the result
++     */
++    protected long calc(long a, long b, long c) {
++        return a + b + c;
+     }
+ 
+     @Override
+--- a/src/main/java/de/neemann/digital/core/arithmetic/Sub.java
++++ b/src/main/java/de/neemann/digital/core/arithmetic/Sub.java
+@@ -1,6 +1,5 @@
+ package de.neemann.digital.core.arithmetic;
+ 
+-import de.neemann.digital.core.NodeException;
+ import de.neemann.digital.core.element.ElementAttributes;
+ import de.neemann.digital.core.element.ElementTypeDescription;
+ import de.neemann.digital.core.element.Keys;
+@@ -31,7 +30,7 @@
+     }
+ 
+     @Override
+-    public void readInputs() throws NodeException {
+-        value = a.getValue() - b.getValue() - cIn.getValue();
++    protected long calc(long a, long b, long c) {
++        return a - b - c;
+     }
+ }

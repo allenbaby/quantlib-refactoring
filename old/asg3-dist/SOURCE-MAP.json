@@ -1,0 +1,323 @@
+{
+  "about": "Culled upstream source distribution for the CSC 582 Fall 2026 final project (Assignment #3): an amalgam of seven open-source refactoring tracks. Every file was fetched at its pinned upstream commit; sha256 values let anyone re-verify against the public repositories.",
+  "tracks": [
+    {
+      "track": "digital",
+      "repository": "https://github.com/hneemann/Digital.git",
+      "before": "a4789afc8c7b94a713e70ac88808907b1607a2d4",
+      "after": "31cd0d1b4b6cc5009f681dea692c17ed9303464a",
+      "old_path": "src/main/java/de/neemann/digital/core/arithmetic/Add.java",
+      "new_path": "src/main/java/de/neemann/digital/core/arithmetic/Add.java",
+      "extra_paths": [
+        "src/main/java/de/neemann/digital/core/arithmetic/Sub.java"
+      ],
+      "date": "2016-08-20",
+      "subject": "refactored the add-sub dependency",
+      "license_file": "LICENSE",
+      "license_note": "GNU GPL v3",
+      "patch_scope": "selected files only (Add.java, Sub.java = the whole upstream commit)",
+      "connects_to": "Assignment #1 (four-bit adder from logic gates)",
+      "files": {
+        "digital/src/main/java/de/neemann/digital/core/arithmetic/Add.java": {
+          "role": "before",
+          "bytes": 2112,
+          "sha256": "ae1c6bc24057c7ff9b6971c74355469605fc9f17b4963e5b7e5eb2fa686e273b"
+        },
+        "digital/src/main/java/de/neemann/digital/core/arithmetic/Sub.java": {
+          "role": "before",
+          "bytes": 1006,
+          "sha256": "cdd2497ddcf50356545198134fe749f0bf362fd9fb142c34d7baeca5b5e89818"
+        },
+        "digital/upstream-after/Add.java": {
+          "role": "after",
+          "bytes": 2332,
+          "sha256": "970203640c880cd4e04994f939410b6ebb1de21174fec66e12679845aa439039"
+        },
+        "digital/upstream-after/Sub.java": {
+          "role": "after",
+          "bytes": 922,
+          "sha256": "e95047b4b41746c474f763ec5e0286029bd8b20fd51e376a749bbb44ca8579db"
+        },
+        "digital/upstream-change.patch": {
+          "role": "upstream diff (before -> after)",
+          "bytes": 1686,
+          "sha256": "fc3bf1dc75ab930f3f7bfbbf403ec86190d597e5a5d22a725e22f77099afaeb6"
+        },
+        "digital/LICENSE": {
+          "role": "upstream license",
+          "bytes": 35141,
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+        },
+        "digital/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 2283,
+          "sha256": "3c9c18498fcc514fd49f4ba4b153fd0b4864ba690dc261070588a330b363d748"
+        }
+      }
+    },
+    {
+      "track": "quantlib",
+      "repository": "https://github.com/lballabio/QuantLib.git",
+      "before": "32bb59db30e8bb402a1b5d47c453f207d826c1fb",
+      "after": "aa7fd6312457eae9f4714031cd2a7dc7edff07e1",
+      "old_path": "ql/experimental/barrieroption/mcdoublebarrierengine.cpp",
+      "new_path": "ql/experimental/barrieroption/mcdoublebarrierengine.cpp",
+      "extra_paths": [
+        "ql/experimental/barrieroption/mcdoublebarrierengine.hpp"
+      ],
+      "date": "2020-04-30",
+      "subject": "Remove redundant variables + Refactoring",
+      "license_file": "LICENSE.TXT",
+      "license_note": "QuantLib modified BSD license",
+      "patch_scope": "selected files only (= the whole upstream commit)",
+      "connects_to": "Assignment #2 (options market: calls and puts)",
+      "files": {
+        "quantlib/ql/experimental/barrieroption/mcdoublebarrierengine.cpp": {
+          "role": "before",
+          "bytes": 4051,
+          "sha256": "7480865739381d119af2e3b87be838c36d5e838666995ab5ecd97628d660f199"
+        },
+        "quantlib/ql/experimental/barrieroption/mcdoublebarrierengine.hpp": {
+          "role": "before",
+          "bytes": 12385,
+          "sha256": "b6a3b420614f442172042a990638d646d945fa6b358c1640a277330d7d556ab2"
+        },
+        "quantlib/upstream-after/mcdoublebarrierengine.cpp": {
+          "role": "after",
+          "bytes": 3549,
+          "sha256": "da6c0be28728b2a4089c33c94aa7e8fcdabf15660355ecedc78eb418ef9beb73"
+        },
+        "quantlib/upstream-after/mcdoublebarrierengine.hpp": {
+          "role": "after",
+          "bytes": 11804,
+          "sha256": "9b287a4f590d9a07f5a6d59a9e1f5b43033a056d910ce0192500503db2594f82"
+        },
+        "quantlib/upstream-change.patch": {
+          "role": "upstream diff (before -> after)",
+          "bytes": 4763,
+          "sha256": "9d70307d31aeb956937518954a8a14364f37416a7986f89169f5257c74a1a27c"
+        },
+        "quantlib/LICENSE.TXT": {
+          "role": "upstream license",
+          "bytes": 7620,
+          "sha256": "e9bf8481433bc56cbfbd9078812623948c017ef3d0a93b25da019947d156901f"
+        },
+        "quantlib/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 2618,
+          "sha256": "deeb7999d44928ecb0340255a30f6dd7ff516eab564cc781ba3cfb760db9cb36"
+        }
+      }
+    },
+    {
+      "track": "blender",
+      "repository": "https://github.com/blender/blender.git",
+      "before": "47ce7bbecc57bf5a6e648d18db035d2ee78f43e7",
+      "after": "b550d0be23284b6fe1fd991a490d78e6d3b6ba25",
+      "old_path": "source/blender/editors/animation/anim_filter.c",
+      "new_path": "source/blender/editors/animation/anim_filter.cc",
+      "date": "2023-06-08T12:59:01Z",
+      "subject": "Cleanup: Move anim_filter.c to C++",
+      "license_file": "COPYING",
+      "license_note": "GNU GPL; per-file SPDX headers say GPL-2.0-or-later",
+      "patch_scope": "selected file only",
+      "files": {
+        "blender/source/blender/editors/animation/anim_filter.c": {
+          "role": "before",
+          "bytes": 118738,
+          "sha256": "745effda1ea3f5a6d6b73272a5f03e495d3eefc8a48db86f8dc3fd23be434673"
+        },
+        "blender/upstream-after/anim_filter.cc": {
+          "role": "after",
+          "bytes": 120368,
+          "sha256": "a114992fccd224cd5658a74138b14cb84d94c7f2b04ff14cbf022062db6ff37e"
+        },
+        "blender/upstream-change.patch": {
+          "role": "upstream diff (before -> after)",
+          "bytes": 58847,
+          "sha256": "11d676f10d3fb0a534b3675f64d8f5b80642a039bf551d386fe81555090196cf"
+        },
+        "blender/COPYING": {
+          "role": "upstream license statement",
+          "bytes": 302,
+          "sha256": "19e6f4b541772f9d7b98a52bdbca3ebd5ef9e404956a9a6de68bfc3c1a178387"
+        },
+        "blender/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 1777,
+          "sha256": "c34899e197f7faba2a1dfd990ad5a5839bc54605ff51bc7104104115207a87b5"
+        }
+      }
+    },
+    {
+      "track": "opencv",
+      "repository": "https://github.com/opencv/opencv.git",
+      "before": "db37d38eb4c1faa9dd98d5fcc89bae19c4843ef6",
+      "after": "ae93a81ec0808011788171fe1de6a3a19c459907",
+      "old_path": "modules/imgproc/src/color_yuv.simd.hpp",
+      "new_path": "modules/imgproc/src/color_yuv.simd.hpp",
+      "date": "2026-07-03T07:53:13Z",
+      "subject": "Merge pull request #29389 from Prasadayus:cvtcolor_refactor",
+      "license_file": "LICENSE",
+      "license_note": "Apache License 2.0",
+      "patch_scope": "selected file only",
+      "files": {
+        "opencv/modules/imgproc/src/color_yuv.simd.hpp": {
+          "role": "before",
+          "bytes": 80706,
+          "sha256": "1feaa856dbbc9954713aa94dd73e11fb071a62552ca3cd20fbe0579a886d6a21"
+        },
+        "opencv/upstream-after/color_yuv.simd.hpp": {
+          "role": "after",
+          "bytes": 84797,
+          "sha256": "be08bbfe249112b84370270b84dc02ce72581e4998209514f82e04fd99a680c5"
+        },
+        "opencv/upstream-change.patch": {
+          "role": "upstream diff (before -> after)",
+          "bytes": 25821,
+          "sha256": "d73892d44a36ab7232dd35413895f610c42cec555099d92d92f3a2ce1cf70896"
+        },
+        "opencv/LICENSE": {
+          "role": "upstream license",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "opencv/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 1531,
+          "sha256": "0dae25a5f254b1a58719fb7a3cd2440fe27ece7ad589ac70a217015c138417e3"
+        }
+      }
+    },
+    {
+      "track": "git",
+      "repository": "https://github.com/git/git.git",
+      "before": "e73686f6e4a37183bff723ceff7cd74e50361fa8",
+      "after": "3fc4eab466a3758ff57d8c823f244e29550a48d2",
+      "old_path": "apply.c",
+      "new_path": "apply.c",
+      "date": "2024-09-17T20:53:30Z",
+      "subject": "apply: refactor `struct image` to use a `struct strbuf`",
+      "license_file": "COPYING",
+      "license_note": "GNU GPL version 2",
+      "patch_scope": "selected file only",
+      "files": {
+        "git/apply.c": {
+          "role": "before",
+          "bytes": 138199,
+          "sha256": "470e11759fd566bf4b9b484b1f7d707a77fc084e8b16cb131efdda6cc0a70bda"
+        },
+        "git/upstream-after/apply.c": {
+          "role": "after",
+          "bytes": 137111,
+          "sha256": "8210e435e8fcc7625836df03fc54b2fecb473d7e684ab31084a6a07b44cb3815"
+        },
+        "git/upstream-change.patch": {
+          "role": "upstream diff (before -> after)",
+          "bytes": 13899,
+          "sha256": "1a393851e1963eb11db873628d7522db1628b469c5c310a5ad2fa6cf4f82a875"
+        },
+        "git/COPYING": {
+          "role": "upstream license",
+          "bytes": 18765,
+          "sha256": "5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e"
+        },
+        "git/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 1454,
+          "sha256": "3c2ab043409d69de30a6ac5c861df7cfefddad61f69b705232fc2623efde1a9e"
+        }
+      }
+    },
+    {
+      "track": "freecad",
+      "repository": "https://github.com/FreeCAD/FreeCAD.git",
+      "before": "5b30bdc2f0fca9a8c2613b471a7c218ebd96a0d3",
+      "after": "9b11c36708fc98b69d4db05abc12361cf889e784",
+      "old_path": "src/Base/Base64.h",
+      "new_path": "src/Base/Base64Filter.h",
+      "date": "2023-10-10T16:28:30Z",
+      "subject": "Base/Toponaming: Refactor to extract filters to new file",
+      "license_file": "LICENSE",
+      "license_note": "GNU LGPL",
+      "patch_scope": "full upstream commit (format-patch)",
+      "files": {
+        "freecad/src/Base/Base64.h": {
+          "role": "before",
+          "bytes": 15766,
+          "sha256": "1da82d37a420202c5576616aa6ae47702749e810a6273ddabff31a058f9931aa"
+        },
+        "freecad/src/Base/Base64.cpp": {
+          "role": "before (context)",
+          "bytes": 6845,
+          "sha256": "6e12b437cffbd3d3c3fac340a7b8128e4814642997f3c81e693ef41f87b03e4c"
+        },
+        "freecad/upstream-after/Base64.h": {
+          "role": "after",
+          "bytes": 5565,
+          "sha256": "2ed17f33bfc16971beabf0b0390d9541676aaaebe7e21cc47ef0ba7c455a9505"
+        },
+        "freecad/upstream-after/Base64Filter.h": {
+          "role": "after (new module)",
+          "bytes": 12385,
+          "sha256": "6fa36fda1de7bc57d60fe486698f3bd79faee515b67f484d7608f206f6b263e5"
+        },
+        "freecad/upstream-change.patch": {
+          "role": "full upstream commit patch",
+          "bytes": 34739,
+          "sha256": "48ceed93d6ca8ee28895372db2fa431fb417a463100455aa46308561cd56075f"
+        },
+        "freecad/LICENSE": {
+          "role": "upstream license",
+          "bytes": 25794,
+          "sha256": "b185c4b00f01c738376e7c4d392225c079423924e089ed9626c7298c9f2bb1a3"
+        },
+        "freecad/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 1912,
+          "sha256": "b9d772ab533ded3f70219739abda552d4f4a1e9de872813fe7c052ec2013c885"
+        }
+      }
+    },
+    {
+      "track": "linux",
+      "repository": "https://github.com/torvalds/linux.git",
+      "before": "7a839d9ed76f945d3b224e64904bf81f2bb7e9c0",
+      "after": "a4836d617168c883e18f570f30304e7f98978657",
+      "old_path": "fs/nfsd/nfsproc.c",
+      "new_path": "fs/nfsd/nfsproc.c",
+      "date": "2026-10-12T03:12:38Z",
+      "subject": "NFSD: Refactor nfsd_proc_create()",
+      "license_file": "COPYING",
+      "license_note": "GNU GPL version 2",
+      "patch_scope": "full upstream commit (format-patch)",
+      "files": {
+        "linux/fs/nfsd/nfsproc.c": {
+          "role": "before",
+          "bytes": 32870,
+          "sha256": "f24ecece908a6131936588fc202606f7f4375555a6cfc041c834822c9a46a792"
+        },
+        "linux/upstream-after/nfsproc.c": {
+          "role": "after",
+          "bytes": 32728,
+          "sha256": "9e4237f2a4ee29904b10b046fe8cdeb4761dc247a005a942b91bed0978aee728"
+        },
+        "linux/upstream-change.patch": {
+          "role": "full upstream commit patch",
+          "bytes": 7442,
+          "sha256": "f2035f5eed0221b255a062a542ef58c120e838803fd8195a805f094cc21baf80"
+        },
+        "linux/COPYING": {
+          "role": "upstream license",
+          "bytes": 496,
+          "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0"
+        },
+        "linux/PROVENANCE.md": {
+          "role": "provenance",
+          "bytes": 1883,
+          "sha256": "b10dedba6d355d3df9d1a633dd81913f0cfcc2d87f7f7f73bd64d08baddc6f4d"
+        }
+      }
+    }
+  ]
+}
