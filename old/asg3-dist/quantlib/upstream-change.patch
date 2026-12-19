@@ -1,0 +1,120 @@
+--- a/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
++++ b/ql/experimental/barrieroption/mcdoublebarrierengine.cpp
+@@ -28,13 +28,9 @@
+         Real rebate,
+         Option::Type type,
+         Real strike,
+-        const std::vector<DiscountFactor>& discounts,
+-        const ext::shared_ptr<StochasticProcess1D>& diffProcess,
+-        const PseudoRandom::ursg_type& sequenceGen)
++        const std::vector<DiscountFactor>& discounts)
+         : barrierType_(barrierType), barrierLow_(barrierLow), barrierHigh_(barrierHigh),
+-          rebate_(rebate), diffProcess_(diffProcess),
+-          sequenceGen_(sequenceGen), payoff_(type, strike),
+-          discounts_(discounts) {
++          rebate_(rebate), payoff_(type, strike), discounts_(discounts) {
+         QL_REQUIRE(strike>=0.0,
+                    "strike less than zero not allowed");
+         QL_REQUIRE(barrierLow>0.0,
+@@ -50,10 +46,8 @@
+ 
+         bool isOptionActive = false;
+         Size knockNode = null;
+-        Real asset_price = path.front();
++        Real terminal_price = path.back();
+         Real new_asset_price;
+-        TimeGrid timeGrid = path.timeGrid();
+-        std::vector<Real> u = sequenceGen_.nextSequence().value;
+         Size i;
+ 
+         switch (barrierType_) {
+@@ -66,11 +60,8 @@
+                         isOptionActive = false;
+                         if (knockNode == null)
+                             knockNode = i+1;
+-                        asset_price = path.back();
+                         break;
+                     }
+-
+-                    asset_price = new_asset_price;
+                 }
+                 break;
+             case DoubleBarrier::KnockIn:
+@@ -82,11 +73,8 @@
+                         isOptionActive = true;
+                         if (knockNode == null)
+                             knockNode = i+1;
+-                        asset_price = path.back();
+                         break;
+                     }
+-
+-                    asset_price = new_asset_price;
+                 }
+                 break;
+             default:
+@@ -94,7 +82,7 @@
+         }
+ 
+         if (isOptionActive) {
+-            return payoff_(asset_price) * discounts_.back();
++            return payoff_(terminal_price) * discounts_.back();
+         } else {
+             switch (barrierType_) {
+                 case DoubleBarrier::KnockOut:
+--- a/ql/experimental/barrieroption/mcdoublebarrierengine.hpp
++++ b/ql/experimental/barrieroption/mcdoublebarrierengine.hpp
+@@ -35,13 +35,10 @@
+     class MCDoubleBarrierEngine : public DoubleBarrierOption::engine,
+                                   public McSimulation<SingleVariate,RNG,S> {
+       public:
+-        typedef
+-        typename McSimulation<SingleVariate,RNG,S>::path_generator_type
++        typedef typename McSimulation<SingleVariate,RNG,S>::path_generator_type
+             path_generator_type;
+         typedef typename McSimulation<SingleVariate,RNG,S>::path_pricer_type
+             path_pricer_type;
+-        typedef typename McSimulation<SingleVariate,RNG,S>::stats_type
+-            stats_type;
+         // constructor
+         MCDoubleBarrierEngine(
+              const ext::shared_ptr<GeneralizedBlackScholesProcess>& process,
+@@ -121,17 +118,13 @@
+                     Real rebate,
+                     Option::Type type,
+                     Real strike,
+-                    const std::vector<DiscountFactor>& discounts,
+-                    const ext::shared_ptr<StochasticProcess1D>& diffProcess,
+-                    const PseudoRandom::ursg_type& sequenceGen);
++                    const std::vector<DiscountFactor>& discounts);
+         Real operator()(const Path& path) const;
+       private:
+         DoubleBarrier::Type barrierType_;
+         Real barrierLow_;
+         Real barrierHigh_;
+         Real rebate_;
+-        ext::shared_ptr<StochasticProcess1D> diffProcess_;
+-        PseudoRandom::ursg_type sequenceGen_;
+         PlainVanillaPayoff payoff_;
+         std::vector<DiscountFactor> discounts_;
+     };
+@@ -197,9 +190,6 @@
+         for (Size i=0; i<grid.size(); i++)
+             discounts[i] = process_->riskFreeRate()->discount(grid[i]);
+ 
+-        // do this with template parameters?
+-        PseudoRandom::ursg_type sequenceGen(grid.size()-1,
+-                                            PseudoRandom::urng_type(5));
+         return ext::shared_ptr<
+                     typename MCDoubleBarrierEngine<RNG,S>::path_pricer_type>(
+             new DoubleBarrierPathPricer(
+@@ -209,9 +199,7 @@
+                 arguments_.rebate,
+                 payoff->optionType(),
+                 payoff->strike(),
+-                discounts,
+-                process_,
+-                sequenceGen));
++                discounts));
+         }
+ 
+     template <class RNG, class S>

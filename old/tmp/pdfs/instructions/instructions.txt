@@ -1,0 +1,414 @@
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+
+
+
+   CSC 582 Assignment #3: Open-Source
+   Refactoring (Final Project)
+
+
+         FALL 2026 CSC 582 FINAL PROJECT (ASSIGNMENT #3)
+         Open-Source Refactoring (Final Project)
+
+   🌐 Read this page in: English · हिन्दी (https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-
+   number-3-final-project-hindii-hindi) · 中文 (https://canvas.csudh.edu/courses/98133/pages/csc-582-
+   assignment-number-3-final-project-zhong-wen-chinese) · ‫فارسی‬
+   (https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-final-project-frsy-farsi) · ‫العربية‬
+   ‫المصرية‬(https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-final-project-l%60rby-
+   at-egyptian-arabic) · Монгол (https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-
+   final-project-monghol-mongolian) · Yorùbá (https://canvas.csudh.edu/courses/98133/pages/csc-582-
+   assignment-number-3-final-project-yoruba-yoruba) · Português
+   (https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-final-project-portugues-
+   portuguese)
+
+        Read first.
+
+             This is individual work. There are no teams.
+             You refactor real production code from one of seven open-source projects, design the
+             change in UML first, prove with tests that behavior is preserved, and compare your design with
+             the change the upstream developers actually made.
+             You must choose exactly ONE of the seven tracks in §2. Work on any other project, file, or
+             code, or a mix of tracks, will not receive credit.
+             Due Tuesday, December 15, 2026, 11:59 PM Pacific: upload a zip snapshot of your
+             repository and paste your private GitHub URL in Assignment #3: Open-Source Refactoring
+             (Final Project) (https://canvas.csudh.edu/courses/98133/assignments/950988) . The separate
+             40-point Assignment #3 Defense quiz
+             (https://canvas.csudh.edu/courses/98133/quizzes/313173) unlocks after you submit and is
+             graded against the repository you submitted.
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               1/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+             Starter code: csc582-asg3-starter-v3.zip
+             (https://canvas.csudh.edu/courses/98133/files/8057934/download?download_frd=1) (all seven
+             tracks at their pinned revisions, the manifest template, and the packaging validator).
+             Walkthrough in §3.
+
+        Sections (each section below starts closed: click its heading to open it, or a link here to jump straight to it)
+
+             1. What do you do?                                                          6. How do you submit?
+             2. Which track will you choose?                                             7. How are you graded?
+             3. How do you get the starter code?                                         8. Rules, licenses, AI assistance, and build
+             4. How do you design before you                                             notes
+             implement?                                                                  References
+             5. What goes in your repository?                                            Appendix: Glossary
+
+            1. What do you do?
+
+       Refactor real production code. Choose one track, start from the pinned before revision of its
+       selected file, implement your own bounded refactoring of that actual code, establish behavioral
+       evidence, then compare your design with the upstream developers' real change. Do not rewrite the
+       whole application. Preserve the selected public behavior and keep the upstream copyright and
+       license notices. Your work is evaluated for reasoning and evidence, not for matching the upstream
+       text.
+         1. Pick ONE track (§2).
+         2. Pin the behavior: write characterization tests against the before code and record
+              evidence/baseline.txt before you edit any production code.
+         3. Design in UML first and commit the diagrams before the implementation (§4).
+         4. Refactor in small commits, keeping the tests green at every step.
+         5. Capture evidence and compare with upstream (§5).
+         6. Submit and defend (§6, §7).
+       ↑ Back to the sections list
+
+            2. Which track will you choose?
+
+            ⚠️ You must choose exactly ONE of these seven tracks.
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               2/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+            Work on any other project, file, or code, or a mix of tracks, will not receive credit. Record your
+            track in              . The first two tracks continue the problems you modeled in
+                         manifest.json
+            Assignments #1 and #2.
+
+       Project tracks (choose exactly one)
+           Track                          Pinned file(s)Your bounded refactoring Behavior      your
+                                                                                    tests must cover
+           Digital             src/main/java/de/nee      Sub extends Add and        Sum and carry-out
+           Java simulator for mann/digital/core/ari reaches into four               for Add , difference
+           digital logic      thmetic/Add.java           protected fields of its    and borrow for
+           circuits            src/main/java/de/nee     superclass ( a , b , cIn ,   Sub , with carry-in
+                                                         value ). Remove the        0 and 1, at widths 1,
+             Java             mann/digital/core/ari
+
+           Connects to:
+                              thmetic/Sub.java          subclass's dependency on 4 (your Assignment
+           Assignment #1      GitHub repository         the superclass's            #1 adder), 8, and 16,
+           (the four-bit      (https://github.com/hnee representation:              including wrap-
+           adder)             mann/Digital) · before    encapsulate the state and around at the width
+                              (pinned baseline)         give the arithmetic one     and the largest
+                              a4789afc                  overridable operation (or   values. Pin the
+                              (https://github.com/hnee another design you justify, baseline's behavior
+                              mann/Digital/tree/a4789af such as a strategy object). at 31 bits and above
+                              c8c7b94a713e70ac88808 Keep both components'           as found (the carry
+                              907b1607a2d4) ·           pins, element descriptions, mask is computed
+                              upstream change           and public behavior.        with an int shift);
+                              31cd0d1b                  Upstream encapsulated the do not fix it silently.
+                              (https://github.com/hnee fields and added a protected The project builds
+                              mann/Digital/commit/31cd calc hook, a template        with Maven.
+                                          0d1b4b6cc5009f681dea6                 method. Compare your
+                                          92c17ed9303464a)                      boundary and your names
+                                                                                with theirs.
+           QuantLib                        ql/experimental/barr                  DoubleBarrierPathPricer                     Knock-in and
+           C++ library for                ieroption/mcdoublebar                 prices double-barrier                        knock-out for a call
+           quantitative                   rierengine.cpp                        options (calls and puts that                 and a put; paths
+           finance                         ql/experimental/barr                 knock in or knock out when                   that touch the low
+             C++                          ieroption/mcdoublebar                 the price crosses a low or a                 barrier, the high
+           Connects to:
+                                          rierengine.hpp                        high barrier). It carries                    barrier, and neither;
+           Assignment #2                  GitHub repository                     dependencies it never uses                   a crossing on the
+           (the options                   (https://github.com/lballa            for pricing (a stochastic                    first and on the last
+           market)                        bio/QuantLib) · before                process and a separately                     step; the rebate,
+                                          (pinned baseline)                     seeded random-sequence                       discounted from the
+                                          32bb59db                              generator advanced on                        knock time for
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137                3/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+
+
+           Track                          Pinned file(s)             Your bounded refactoring Behavior        your
+                                                                                                   tests must cover
+                                          (https://github.com/lballa every path), tracks a         knock-out and from
+                                          bio/QuantLib/tree/32bb59 temporary that only ends        expiry for knock-in;
+                                          db30e8bb402a1b5d47c4 as the terminal price, and          and identical prices
+                                          53f207d826c1fb) ·          repeats the barrier scan for from a full Monte
+                                          upstream change            knock-in and knock-out.       Carlo run with a
+                                          aa7fd631                   Remove the dead               fixed seed before
+                                          (https://github.com/lballa dependencies, replace the and after. A full
+                                          bio/QuantLib/commit/aa7f temporary with a query,         QuantLib build is
+                                          d6312457eae9f4714031c and extract the duplicated optional: a small
+                                          d2a7dc7edff07e1)           scan into one helper.         harness against an
+                                                                     Upstream removed the dead installed QuantLib is
+                                                                     parameters and fields and     acceptable (see
+                                                                     queried path.back() ; it left §8).
+                                                                                the duplicated scan. Explain
+                                                                                why removing the random
+                                                                                generator cannot change a
+                                                                                price.
+           Blender                         source/blender/edito                 Select one filtering                         Include/exclude
+           3D animation                   rs/animation/anim_fil                 operation and its immediate                  decisions for at
+           suite                          ter.c                                 helper calls; extract its                    least two channel
+             C                            GitHub repository                     selection policy into a small                kinds, hidden and
+                                          (https://github.com/blend             class or cohesive module.                    visible states, empty
+                                          er/blender) · before                  Keep a compatibility entry                   input, and two filter-
+                                          (pinned baseline)                     point. Limit the                             flag combinations.
+                                          47ce7bbe                              implementation to at most                    Record the exact
+                                          (https://github.com/blend             three production files.                      operation and flags
+                                          er/blender/tree/47ce7bbec             Upstream's change is chiefly                 you chose.
+                                          c57bf5a6e648d18db035d                 a C-to-C++ migration. A
+                                          2ee78f43e7) · upstream                changed file suffix is not a
+                                          change b550d0be                       design: explain your
+                                          (https://github.com/blend             responsibility and
+                                          er/blender/commit/b550d               dependency changes.
+                                          0be23284b6fe1fd991a49
+                                          0d78e6d3b6ba25)
+           OpenCV                          modules/imgproc/src/     Extract the repeated                                     Both color modes,
+           computer vision                color_yuv.simd.hpp        YCrCb/YUV coefficient-                                   both blue-channel
+           library                        GitHub repository         selection logic into a                                   positions, at least
+             C++                          (https://github.com/openc shared helper. Keep the                                  two supported
+                                          v/opencv) · before        original scalar arithmetic                               depths, saturation
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137                 4/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+
+
+           Track                          Pinned file(s)            Your bounded refactoring Behavior     your
+                                                                                                tests must cover
+                                          (pinned baseline)         and operation order. Do not and boundary
+                                          db37d38e                  implement the upstream      values, and an
+                                          (https://github.com/openc SIMD or IPP changes.        ordinary image. Use
+                                          v/opencv/tree/db37d38eb Upstream mixed the            bit-exact checks for
+                                          4c1faa9dd98d5fcc89bae1 extraction with performance unchanged integer
+                                          9c4843ef6) · upstream     work; compare only the      paths and a justified
+                                          change ae93a81e           coefficient-selection       tolerance for
+                                          (https://github.com/openc extraction.                 floating-point paths.
+                                          v/opencv/commit/ae93a81
+                                          ec0808011788171fe1de6a
+                                          3a19c459907)
+           Git                             apply.c                              Replace the selected                         Applying a valid
+           version control                GitHub repository                     image-buffer ownership                       patch, rejecting a
+             C                            (https://github.com/git/git           path with struct strbuf ,                    bad context, empty
+                                          ) · before (pinned                    including initialization,                    input, whitespace
+                                          baseline) e73686f6                    update, and release. Bound                   handling, repeated
+                                          (https://github.com/git/git           the change to struct                         replacement, and
+                                          /tree/e73686f6e4a37183b               image and its immediate                      cleanup on error.
+                                          ff723ceff7cd74e50361fa8               buffer-management callers.                   Preserve output
+                                          ) · upstream change                   Upstream also fixed leaking                  files and exit status;
+                                          3fc4eab4                              buffers: separate preserved                  demonstrate
+                                          (https://github.com/git/git           functional behavior from                     lifetime safety
+                                          /commit/3fc4eab466a375                improved resource behavior.                  separately.
+                                          8ff57d8c823f244e29550
+                                          a48d2)
+           FreeCAD                         src/Base/Base64.h                    The stream filter classes                    Base64 round trips
+           parametric CAD                 GitHub repository                     live in the codec header.                    with and without the
+           modeler                        (https://github.com/FreeC             Extract them into a                          line-wrapping filter,
+             C++                          AD/FreeCAD) · before                  cohesive module of your                      empty input, the
+                                          (pinned baseline)                     own design, keep the                          Reader / Writer
+                                          5b30bdc2                              public interface compiling                   inclusion paths still
+                                          (https://github.com/FreeC             and working, and update                      compiling, and
+                                          AD/FreeCAD/tree/5b30bdc               the include sites and the                    filter-object lifetime
+                                          2f0fca9a8c2613b471a7c2                build file.                                  across attach and
+                                          18ebd96a0d3) ·                        Upstream made a clean                        detach. Record the
+                                          upstream change                       module extraction: compare                   exact filter classes
+                                          9b11c367                              your boundaries with theirs.                 you moved.
+                                          (https://github.com/FreeC
+                                          AD/FreeCAD/commit/9b11
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137                 5/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+
+
+           Track                          Pinned file(s)                        Your bounded refactoring Behavior your
+                                                                                                         tests must cover
+                                          c36708fc98b69d4db05a
+                                          bc12361cf889e784)
+           Linux kernel                    fs/nfsd/nfsproc.c                     nfsd_proc_create     mixes                  Create for existing
+           NFS server                     GitHub repository                     argument decoding,                           and nonexistent
+             C                            (https://github.com/torval            validation, and execution.                   targets, error
+                                          ds/linux) · before (pinned            Refactor it into bounded                     returns, the v2/v3
+                                          baseline) 7a839d9e                    helpers with a clear                         paths, and rdev
+                                          (https://github.com/torval            responsibility split,                        handling. Record
+                                          ds/linux/tree/7a839d9ed7              preserving the wire                          the helpers you
+                                          6f945d3b224e64904bf81                 behavior and the nfserr_*                    introduced. A full
+                                          f2bb7e9c0) · upstream                 error mapping.                               kernel build is not
+                                          change a4836d61                       Upstream's change is a pure                  required; a source-
+                                          (https://github.com/torval            procedural decomposition.                    based comparison
+                                          ds/linux/commit/a4836d6                                                            with honest build
+                                          17168c883e18f570f3030                                                              notes is acceptable.
+                                          4e7f98978657)
+
+       Each upstream result is a comparison baseline, never the specification of your own design. The
+       repository links above open each project on GitHub at its pinned baseline and at the upstream
+       change; the same files are in the starter package, so you never need to clone the full repositories.
+       ↑ Back to the sections list
+
+            3. How do you get the starter code?
+
+       Download: csc582-asg3-starter-v3.zip
+       (https://canvas.csudh.edu/courses/98133/files/8057934/download?download_frd=1)
+       Unzip it. The package holds:
+              asg3-dist/: the seven tracks. Each track folder holds the before file at its pinned upstream
+          revision and upstream path, the upstream after revision, the exact upstream change as a patch,
+          the upstream license, and a                     with the pinned 40-character commits and a one-
+                                                        PROVENANCE.md
+          line re-verification command.                       records the SHA-256 of every file.
+                                                           SOURCE-MAP.json
+
+              templates/manifest.json  : the manifest template you fill in.
+              tools/validate_bundle.py   : the packaging validator.
+              sources/history.json : the pinned provenance list (the validator reads it).
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               6/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+       Set up your repository: create a private GitHub repository, share it with the instructor, and copy
+        templates/manifest.json    ,          , and
+                                                 tools/        into it (the validator needs
+                                                                     sources/
+        sources/history.json     beside           ). Then run
+                                                      tools/                                       : on a new
+                                                                                   python3 tools/validate_bundle.py .
+       repository it lists everything still missing, which is your to-do list. Keep the upstream change patch
+       closed until your own design is committed.
+       ↑ Back to the sections list
+
+            4. How do you design before you implement?
+
+       Design first, in UML, committed before your implementation commits and evolving with them. Use
+       a real UML tool (for example UMLetino) and commit each diagram as both an image and its XML
+       source, with versions committed over time rather than one final image.
+           A class hierarchy diagram: the classes you introduce or change, their responsibilities, and
+           their superclass/subclass relationships.
+           An object hierarchy diagram: interacting instances with their links, tracing how one concrete
+           caller travels through your design (a sequence diagram is acceptable).
+       Explain your class and object organization: why these classes, these dependencies, and this
+       direction of ownership.
+       ↑ Back to the sections list
+
+            5. What goes in your repository?
+
+       Deliver everything in your private GitHub repository, shared with the instructor and pushed as you
+       work. Keep build artifacts and credentials out of it.
+              manifest.json : track, baseline and upstream commits, selected symbols, tool versions, the
+           one-command reproduction entry point, the behavioral contract you preserve, and the license.
+                   : at least eight named characterization cases (ordinary, boundary, empty/error, and the
+              tests/
+
+           aliasing, ownership, or dispatch cases relevant to your track), with expected results recorded in
+              evidence/baseline.txt   before you edit production code.
+              diagrams/ and             : the UML documents (image plus XML), committed before the
+                                      design.md
+
+           implementation.
+              history.txt and                         : small reversible commits, each protected by a named
+                                         implementation.patch
+           test; source formatted consistently with Astyle (as in Assignment #1); build files updated where
+           needed.
+              evidence/refactored.txt   and, where feasible,                        : the same cases run on
+                                                                                    evidence/upstream.txt
+           your code and on the pinned upstream result, with commands, tool versions, exit statuses, and
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               7/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+          failed cases reported honestly. A runnable extraction harness is allowed if it includes the
+          original selected code, its dependency stubs, an exact source map, and a justification that it
+          preserves the relevant semantics. A toy rewrite with no mapping to the original code is
+          insufficient.
+                          : three concrete similarities or differences with the upstream change, naming
+              comparison.md
+          symbols and hunks, each explained by its effect on coupling, cohesion, compatibility, or
+          ownership.
+              limitations.md and              : known limits, a one-command reproduction, and a rollback
+                                              baseline.md
+          command. Never silently redefine the contract to make a failure pass.
+       Guidance: Fowler, Refactoring (1st ed.); Booch et al., Object-Oriented Analysis and Design with
+       Applications (2nd ed.), chapters 4 and 9; Spinellis, Code Reading.
+       ↑ Back to the sections list
+
+            6. How do you submit?
+
+       Submit in Assignment #3: Open-Source Refactoring (Final Project)
+       (https://canvas.csudh.edu/courses/98133/assignments/950988) : upload a zip snapshot of your
+       complete repository (every deliverable in §5) and paste the URL of your private GitHub repository.
+       Due Tuesday, December 15, 2026, 11:59 PM Pacific.
+       The repository state you submit is the collection point. The Assignment #3 Defense quiz
+       (https://canvas.csudh.edu/courses/98133/quizzes/313173) unlocks once you have submitted, and it
+       is graded against the latest repository state recorded before your quiz attempt starts; later pushes
+       cannot support an earlier attempt. Run                      python3 tools/validate_bundle.py /path/to/your/repo
+
+       before you submit: it checks packaging and provenance, not correctness.
+       ↑ Back to the sections list
+
+            7. How are you graded?
+
+         Component                                                                                                                           Weight
+         UML class hierarchy design                                                                                                            15%
+         UML object links                                                                                                                      20%
+         Refactored code and build files (formatted consistently, the bounded change implemented)                                              35%
+         Passing tests (no regression in the selected behavior)                                                                                30%
+
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137                 8/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+       The separate 40-point defense has ten written questions tied to your own project; optional extra
+       credit is worth up to 4 more defense points. In every response, cite your repository's relative path
+       and the symbol or test case. Without an implementation, design understanding can receive limited
+       credit, but unsupported claims of a completed implementation cannot. The defense does not
+       replace the comprehensive final exam.
+       ↑ Back to the sections list
+
+            8. Rules, licenses, AI assistance, and build notes
+
+             One track only. Work outside your chosen track's pinned code earns no credit.
+             Licenses. The upstream projects are GPL-3.0 (Digital), QuantLib's modified BSD license, GPL-
+             2.0-or-later (Blender), Apache-2.0 (OpenCV), GPL-2.0 (Git and the Linux kernel), and LGPL
+             (FreeCAD). Keep every original copyright and license notice in derived files.
+             AI assistance and upstream code. Disclose any AI assistance and any upstream code you
+             used, in                 . Do not present copied implementation as your own work.
+                           comparison.md
+             Build notes. Digital builds with Maven (               , Java 8 or later). QuantLib builds with
+                                                                         mvn package
+
+             CMake but a full build is long; a small test harness compiled against an installed QuantLib (for
+             example the                       package) is acceptable. The Linux kernel needs no full build.
+                                 libquantlib0-dev
+             Record what you actually built and ran.
+       ↑ Back to the sections list
+
+            References
+
+       Two books anchor the practice this project asks of you:
+       Diomidis Spinellis, Code Reading: The Open Source Perspective and Code Quality: The Open
+       Source Perspective (Addison-Wesley). How to read, understand, and evaluate real open-source
+       code — the skill this project exercises.
+       Martin Fowler, Refactoring: Improving the Design of Existing Code, 2nd ed. (Addison-Wesley,
+       2018). The catalog of behavior-preserving refactorings and the step-by-step workflow this project
+       follows.
+       ↑ Back to the sections list
+
+            Appendix: Glossary
+
+       baseline (before) revision: The pinned upstream commit you start from; your tests describe its
+       behavior.
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               9/10
+12/14/26, 3:38 PM                         CSC 582 Assignment #3: Open-Source Refactoring (Final Project): CSC-582-01-OO Analysis and Design-41398
+
+       characterization test: A test that records what the existing code actually does, so a refactoring
+       can be checked against it.
+       behavioral contract: The observable behavior you promise to preserve, written in the manifest and
+       checked by your tests.
+       manifest.json: Your project's provenance record: track, commits, symbols, tools, reproduction
+       command, contract, license.
+       provenance: Where code came from: repository, commit, path, and checksum, so anyone can re-
+       verify it.
+       refactoring: A change to a program's internal structure that keeps its observable behavior.
+       template method: A superclass method that fixes the steps of an operation and lets subclasses
+       override one step.
+       upstream: The original open-source project and the change its developers actually made.
+       validator:                            : checks that your repository has every deliverable and
+                        tools/validate_bundle.py
+       correct pinned commits.
+
+
+
+
+https://canvas.csudh.edu/courses/98133/pages/csc-582-assignment-number-3-open-source-refactoring-final-project?module_item_id=4173137               10/10
+
